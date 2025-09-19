@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tugas 1 - Website Sederhana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header-image {
+            width: 100%;
+            height: 30vh;
+            background: linear-gradient(rgba(74, 111, 165, 0.8), rgba(74, 111, 165, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%234a6fa5" width="100" height="100"/><text fill="rgba(255,255,255,0.3)" font-size="12" dy="0.3em" dx="50%" text-anchor="middle" font-family="Arial">Background Pattern</text></svg>');
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        nav {
+            background-color: #2c3e50;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #f39c12;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        main {
+            width: 85%;
+            margin: 25px auto;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, rgba(74, 111, 165, 0.1), #4a6fa5, rgba(74, 111, 165, 0.1));
+            margin: 25px 0;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        
+        h3 {
+            color: #4a6fa5;
+            margin-top: 25px;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        
+        center {
+            margin: 25px 0;
+            display: block;
+        }
+        
+        pre {
+            background-color: #e8f4f8;
+            padding: 18px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #c5e3f0;
+            line-height: 1.4;
+            margin: 20px 0;
+        }
+        
+        blockquote {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-left: 5px solid #f39c12;
+            margin: 20px 0;
+            font-style: italic;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        marquee {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            margin: 25px 0;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 40px;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            margin-top: 12px;
+            opacity: 0.8;
+        }
+        
+        img {
+            border: 4px solid #4a6fa5;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            max-width: 100%;
+        }
+        
+        img:hover {
+            transform: scale(1.03);
+        }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .source {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-top: 15px;
+            text-align: right;
+        }
+        
+        .profile-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .profile-detail {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-detail:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .profile-label {
+            font-weight: bold;
+            color: #2c3e50;
+            display: inline-block;
+            width: 130px;
+        }
+        
+        .note {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        a {
+            color: #4a6fa5;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #f39c12;
+            text-decoration: underline;
+        }
+        
+        .code-screenshot {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .screenshot-caption {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header  gambar -->
+    <header class="header-image">
+        <h1 style="font-size: 2.5em; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Website Sederhana</h1>
+        <p style="font-size: 1.2em; margin: 10px 0 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Tugas 1 Desain dan Pemrograman Web</p>
+    </header>
+    
+    <!-- Navigasi -->
+    <nav>
+        <a href="#profil">Profil</a> | 
+        <a href="#materi">Materi</a>
+    </nav>
+    
+    <!-- Konten utama -->
+    <main>
+        <!-- Profil -->
+        <h2><a name="profil" id="profil">Profil Saya</a></h2>
+        
+        <div class="profile-info">
+            <div class="profile-detail">
+                <span class="profile-label">Nama:</span>
+                <span>Qurrata Ayyunda Prayogi</span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-label">NIM:</span>
+                <span>24390100009</span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-label">Prodi:</span>
+                <span>DIII Sistem Informasi</span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-label">Universitas:</span>
+                <span>Dinamika Surabaya</span>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-label">Asal:</span>
+                <span>Surabaya</span>
+            </div>
+        </div>
+        
+        <p>
+            Halo semua! Perkenalkan, saya Qurrata Ayyunda Prayogi, biasa dipanggil <b>Qurrata</b>. Saat ini saya kuliah semester 3 pada Prodi DIII Sistem Informasi angkatan 2024. Saya memilih jurusan ini karena saya tertarik dengan dunia teknologi dan komputer.
+        </p>
+        
+        <p>
+            Saya berasal dari keluarga yang sangat mendukung pendidikan. Orang tua saya selalu mendorong saya untuk mengejar passion di bidang teknologi. Selain kuliah, saya juga aktif dalam organisasi baik dalam lingkup kampus maupun luar kampus dan suka belajar hal-hal baru. Saya percaya bahwa dengan teknologi, kita dapat menciptakan solusi inovatif untuk berbagai permasalahan di masyarakat.
+        </p>
+        
+        <p>
+            Pada waktu luang, saya senang mendengarkan musik sambil <i>scroll</i> aplikasi TikTok dan Instagram tentang teknologi terbaru, mengikuti perkembangan startup digital. Impian saya adalah menjadi seorang ahli dalam bidang sistem informasi yang dapat berkontribusi untuk kemajuan teknologi di Indonesia.
+        </p>
+        
+        <center>
+            <img src="saya.jpg" alt="Foto Profil" class="profile-img">
+            <br>
+            <span class="note">Foto wisuda pelatihan RPL tahun 2024</span>
+        </center> <hr>
+        
+        <!-- Materi -->
+        <h2><a name="materi" id="materi">Materi Pembelajaran</a></h2>
+        <h3>Pengenalan HTML Dasar</h3>
+        <p>
+            HTML (HyperText Markup Language) adalah bahasa markup standar yang digunakan untuk membuat halaman web. HTML mendeskripsikan struktur halaman web dan terdiri dari serangkaian elemen yang memberi tahu browser bagaimana menampilkan konten.
+        </p>
+        
+        <p>
+            HTML pertama kali dibuat oleh Tim Berners-Lee pada tahun 1991. Versi pertama HTML hanya memiliki 18 tag dan sejak itu terus berkembang. Versi terbaru HTML adalah HTML5 yang diluncurkan pada tahun 2014 dengan banyak fitur baru yang mendukung multimedia dan aplikasi web modern.
+        </p>
+        
+        <p>
+            Berikut adalah contoh syntax HTML dasar:
+        </p>
+        
+         <pre>
+            &lt;!DOCTYPE html&gt;
+            &lt;html&gt;
+            &lt;head&gt;
+                &lt;title&gt;Judul Halaman&lt;/title&gt;
+            &lt;/head&gt;
+            &lt;body&gt;
+                &lt;h1&gt;Ini heading 1&lt;/h1&gt;
+                &lt;h2&gt;Ini heading 2&lt;/h2&gt;
+                &lt;p&gt;Ini paragraf&lt;/p&gt;
+                &lt;b&gt;Tebal&lt;/b&gt; dan &lt;i&gt;miring&lt;/i&gt;
+                &lt;a href="https://example.com"&gt;Ini link&lt;/a&gt;
+            &lt;/body&gt;
+            &lt;/html&gt;
+        </pre>
+        
+        <p>
+            Kita juga sudah belajar tentang <b>teks tebal</b> dan <i>teks miring</i>. 
+            Serta bagaimana membuat link seperti ini: 
+            <a href="https://www.w3schools.com" target="_blank">W3Schools</a>
+        </p>
+        
+        <blockquote>
+            <i>"Belajar pemrograman mengajarkan Anda cara berpikir"</i> - Steve Jobs
+        </blockquote>
+        
+        <p>
+            HTML adalah pondasi dari semua website. Dengan menguasai HTML, kita dapat membangun struktur halaman web 
+            yang baik sebelum menambahkan styling dengan CSS dan fungsionalitas dengan JavaScript.
+        </p>
+        
+        <marquee behavior="scroll" direction="left">
+            Terima kasih telah mengunjungi website sederhana saya! Semoga bermanfaat.
+        </marquee>
+    </main>
+</body>
+</html>
